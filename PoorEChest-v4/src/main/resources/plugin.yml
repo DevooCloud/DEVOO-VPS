@@ -1,0 +1,45 @@
+name: PoorEChest
+version: 1.0.0
+main: mc.poormc.poorechest.PoorEChest
+author: PoorMC
+description: Upgradeable ender chests (up to 54 slots) with permission-based row tiers. Folia ready.
+api-version: '26.1'
+folia-supported: true
+
+commands:
+  poorechest:
+    description: Open or manage upgradeable ender chests.
+    usage: /poorechest [player|info|reload|help]
+    aliases: [pec, echest, ec]
+
+permissions:
+  poorechest.use:
+    description: Open your own upgraded ender chest (command + ender chest block).
+    default: true
+  poorechest.others:
+    description: Open another online player's ender chest with /poorechest <player>.
+    default: op
+  poorechest.info:
+    description: Use /poorechest info.
+    default: true
+  poorechest.reload:
+    description: Use /poorechest reload.
+    default: op
+  poorechest.rows.1:
+    description: Grants a 1 row (9 slot) ender chest.
+    default: false
+  poorechest.rows.2:
+    description: Grants a 2 row (18 slot) ender chest.
+    default: false
+  poorechest.rows.3:
+    description: Grants a 3 row (27 slot) ender chest.
+    default: false
+  poorechest.rows.4:
+    description: Grants a 4 row (36 slot) ender chest.
+    default: false
+  poorechest.rows.5:
+    description: Grants a 5 row (45 slot) ender chest.
+    default: false
+  poorechest.rows.6:
+    description: Grants a 6 row (54 slot) ender chest.
+    default: false

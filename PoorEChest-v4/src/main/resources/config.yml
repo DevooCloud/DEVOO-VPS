@@ -1,0 +1,70 @@
+# PoorEChest - by PoorMC
+# Upgradeable ender chests, up to 54 slots (6 rows).
+#
+# How the size is decided:
+#   Every player starts at 'default-rows'. Give a player one of the tier
+#   permissions to upgrade them:
+#
+#     poorechest.rows.1   ->  9 slots
+#     poorechest.rows.2   -> 18 slots
+#     poorechest.rows.3   -> 27 slots  (vanilla)
+#     poorechest.rows.4   -> 36 slots
+#     poorechest.rows.5   -> 45 slots
+#     poorechest.rows.6   -> 54 slots  (maximum)
+#
+#   The HIGHEST tier permission a player holds wins, so stacking ranks
+#   (VIP has rows.4, MVP has rows.5, ...) just works.
+
+# Rows a player gets with no tier permission at all. 3 = vanilla.
+default-rows: 3
+
+# Hard cap. Nobody goes above this, whatever permissions they hold.
+max-rows: 6
+
+# If false (default) a tier permission can only ever make the chest BIGGER
+# than default-rows. Set true if you want to use rows.1 / rows.2 to shrink
+# a chest below the default (e.g. a jail or hardcore world rank).
+# Items in rows that are hidden are never deleted - see below.
+permissions-can-shrink: false
+
+# Right-clicking a placed ender chest block opens the upgraded inventory
+# instead of the vanilla 27 slot one. Turn off if you want the block to
+# stay vanilla and only the command to be upgraded.
+intercept-ender-chest-block: true
+
+# Minutes between background saves of upgraded slots. 0 disables the timer
+# (data is still saved on close, on quit and on shutdown).
+autosave-minutes: 5
+
+# Tell a player when they have items sitting in rows they can no longer
+# access (for example after a rank expired). Those items are kept safe and
+# come back the moment the rows are restored.
+warn-about-locked-items: true
+
+sounds:
+  # Vanilla sound keys, or "" to disable.
+  open: block.ender_chest.open
+  close: block.ender_chest.close
+  denied: block.chest.locked
+
+# All text is MiniMessage. https://docs.advntr.dev/minimessage/format.html
+messages:
+  prefix: '<gradient:#7f5af0:#2cb67d><bold>PoorEChest</bold></gradient> <dark_gray>»</dark_gray> '
+  title-own: '<dark_purple>Ender Chest <gray>(<white><rows></white> rows)'
+  title-other: "<dark_purple><owner>'s Ender Chest <gray>(<white><rows></white> rows)"
+  no-permission: '<red>You do not have permission to do that.'
+  player-only: '<red>Only a player can open an ender chest.'
+  player-not-found: '<red>Player <white><name></white> is not online.'
+  already-open: "<red><owner>'s ender chest is already open somewhere else."
+  opened-other: '<gray>Opened <white><owner></white>''s ender chest <dark_gray>(<rows> rows)'
+  locked-items: '<gold><count></gold> <yellow>item stack(s) are stored in rows you cannot open right now. They are safe - unlock more rows to get them back.'
+  info-self: '<gray>Your ender chest: <white><rows></white> rows <dark_gray>(<slots> slots)'
+  info-other: '<gray><owner></gray>''s ender chest: <white><rows></white> rows <dark_gray>(<slots> slots)'
+  info-locked: '<gray>Stored in locked rows: <white><count></white> stack(s)'
+  reloaded: '<green>Configuration reloaded.'
+  help-header: '<dark_gray><strikethrough>                    </strikethrough>'
+  help-lines:
+    - '<white>/pec <dark_gray>- <gray>open your ender chest'
+    - '<white>/pec <player> <dark_gray>- <gray>open someone else''s'
+    - '<white>/pec info [player] <dark_gray>- <gray>show chest size'
+    - '<white>/pec reload <dark_gray>- <gray>reload the config'

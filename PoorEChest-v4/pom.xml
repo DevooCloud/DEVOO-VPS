@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>mc.poormc</groupId>
+    <artifactId>PoorEChest</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>PoorEChest</name>
+    <description>Upgradeable ender chests up to 54 slots. Folia ready. By PoorMC.</description>
+
+    <properties>
+        <!-- Minecraft 26.1 and newer require Java 25. -->
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!--
+          Paper 26.1 dropped the old "-R0.1-SNAPSHOT" scheme for
+          <mcversion>.build.<build>-<status>. Maven has no "+" wildcard, so pin
+          an exact build here. Find the newest one at:
+          https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/
+        -->
+        <paper.version>26.1.2.build.23-alpha</paper.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.name}-${project.version}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>${java.version}</release>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
